@@ -1,4 +1,4 @@
-# ⚙️ Mineral Process Intelligence
+# ⚙️ Mineral Process Intelligence — plataforma local-first de inteligência de processos minerais, do dado público ao controle preditivo consultivo
 
 ### Geometalurgia · Cominuição · Flotação · Séries Temporais Industriais · Soft Sensors · Digital Twin · Otimização · Economic MPC
 
@@ -21,6 +21,8 @@ identificado. Os estudos não são concatenados nem apresentados como se pertenc
 > Toda recomendação é consultiva, limitada por regras de qualidade, incerteza e restrições.
 
 ## Status
+
+🟡 **MVP técnico funcional — v0.2.2: 21 testes aprovados, Ruff e mypy limpos e 4 notebooks executados; runtime Docker não validado e operação industrial fora do escopo.**
 
 | Área | Estado | Evidência |
 |---|---|---|
@@ -266,6 +268,24 @@ observada contém 41 linhas e é **descritiva**, sem alegação causal.
 Todos os 45 intervalos do benchmark violaram a especificação de teor 0.18. Por isso, o MPC retorna
 `REVIEW`; a melhora de recuperação não é apresentada como sucesso operacional.
 
+## 🛠️ Tecnologias
+
+**Linguagem:** Python 3.10
+
+**Dados e modelagem:** NumPy · pandas · SciPy · scikit-learn (inclui Gaussian Process) · joblib ·
+openpyxl · PyYAML
+
+**Otimização e controle:** GP-EI (Bayesian optimization) · NSGA-II implementado no repositório ·
+Economic MPC
+
+**API e apresentação:** FastAPI · Uvicorn · Pydantic · Streamlit · Plotly · Jupyter (nbclient/nbformat)
+
+**Qualidade e infraestrutura:** pytest · Ruff · mypy · GitHub Actions · Docker / Docker Compose
+
+**Opcionais (extra `mlops`):** MLflow · Optuna
+
+---
+
 ## 🚀 Quickstart
 
 ### Requisitos
@@ -498,7 +518,15 @@ operadores, operação paralela/sombra e comissionamento controlado.
 - [Registro mestre e histórico](PROJECT_LEDGER.md)
 - [Changelog](CHANGELOG.md)
 
-## Versionamento e continuidade
+## 🕓 Histórico e Mudanças — versionamento e continuidade
+
+| Versão | Data | O que mudou |
+|---|---|---|
+| 0.1.0 | 2026-10-06 | Núcleo de domínio local-first, digital twin sintético e laboratório de falhas de sensor |
+| 0.2.0 | 2026-10-06 | Pipeline GeoMet com holdout espacial, GP-EI + NSGA-II, baselines polimetálicos, benchmark fixo/regra/Economic MPC, API estendida, tracking local e quarto notebook |
+| 0.2.1 | 2026-10-06 | Executor reprodutível de notebooks em Python 3.10 e README de portfólio expandido |
+| 0.2.2 | 2026-10-06 | Projeto, imagem Docker, CI e notebooks padronizados em Python 3.10 |
+
 
 O projeto usa [Semantic Versioning](https://semver.org/) e o formato
 [Keep a Changelog](https://keepachangelog.com/). Toda alteração material deve:
@@ -511,11 +539,52 @@ O projeto usa [Semantic Versioning](https://semver.org/) e o formato
 
 Versão atual: **0.2.2**.
 
+## 🔮 Próximos Passos
+
+Concluídos na v0.2.2: ✅ padronização em Python 3.10 (projeto, Docker, CI e notebooks) · ✅ 4
+notebooks reexecutados com kernel dedicado.
+
+Planejados no [CHANGELOG](CHANGELOG.md) (`Unreleased`):
+
+- registro de experimentos e UI opcionais com MLflow;
+- modelos sequenciais calibrados depois de consolidado o baseline temporal clássico;
+- validação externa contra um simulador de engenharia de processo.
+
+Dependem de ambiente externo: validar o runtime Docker com daemon ativo e qualquer uso industrial
+(calibração, HAZOP/MOC, cibersegurança OT e comissionamento).
+
+## Status
+
+🟡 **MVP técnico funcional — v0.2.2.** Núcleo, estudos de caso, digital twin, otimização, API,
+dashboard e notebooks implementados e validados localmente; Docker sem validação de runtime e
+nenhuma implantação em planta.
+
+## Contexto / Observações
+
+Peça de portfólio e laboratório de pesquisa aplicada, sem afiliação com mineradoras ou usinas. Os
+três estudos de caso usam dados públicos independentes e não são apresentados como da mesma usina;
+o ambiente sintético é identificado como tal. Nota sobre o nome: o repositório se chama
+`Mineral_-Process-Inteligence`; o projeto e o pacote são **Mineral Process Intelligence**
+(`mineral_process`).
+
+## 🔗 Projetos Relacionados
+
+| Projeto | Relação |
+|---|---|
+| [TerraBranch (TerraBench EarthLab)](https://github.com/Yuri-Fernando/TerraBranch) | pipeline científico com proveniência e QC, mesma disciplina de dados públicos |
+| [Autonomous-Scientific-Experiment-Lab](https://github.com/Yuri-Fernando/Autonomous-Scientific-Experiment-Lab) | otimização bayesiana em laço fechado sobre simulador |
+| [Self_Evolving_RL_PID-AGV](https://github.com/Yuri-Fernando/Self_Evolving_RL_PID-AGV) | controle adaptativo/preditivo aplicado a outro processo |
+
+## 🤖 Autor
+
+**Yuri Fernando Dubbern**
+
+Engenharia Elétrica · Ciência da Computação · Inteligência Artificial ·
+Sistemas Embarcados · Projeto de Hardware · Pesquisa e Desenvolvimento
+
+[LinkedIn](https://www.linkedin.com/in/yuridubbern) · [GitHub](https://github.com/Yuri-Fernando) · [Lattes](http://lattes.cnpq.br/7151392692642166) · [Linktree](https://linktr.ee/yuri.f.dubbern)
+
 ## Licença
 
-O código deste repositório é distribuído sob a licença [MIT](LICENSE). Datasets de terceiros mantêm
-seus próprios termos, licenças e requisitos de atribuição.
-
-## Autor
-
-**Yuri Fernando** — engenharia de software, ciência de dados e inteligência de processos.
+MIT — ver [LICENSE](LICENSE). Datasets de terceiros mantêm seus próprios termos, licenças e
+requisitos de atribuição.
