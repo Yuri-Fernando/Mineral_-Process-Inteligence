@@ -90,31 +90,12 @@ O repositório explora quatro linhas complementares:
 ## 🏗️ Arquitetura
 
 ```mermaid
-flowchart LR
-    subgraph Real[Estudos públicos reais e independentes]
-        G[GeoMet cobre]
-        I[Flotação de ferro]
-        P[Polimetálico]
-    end
-
-    subgraph Synthetic[Ambiente explicitamente sintético]
-        T[Digital twin]
-        F[Injeção de falhas]
-    end
-
-    G --> D[Contratos de dados e QC]
-    I --> D
-    P --> D
-    T --> D
-    F --> D
-    D --> X[Features causais e estado de processo]
-    X --> M[Soft sensors e modelos espaciais]
-    M --> U[Incerteza e drift]
-    U --> O[Otimização restrita e NSGA-II]
-    O --> C[Economic MPC consultivo]
-    C --> A[CLI / FastAPI / relatórios]
-    A --> S[Dashboard Streamlit]
-    A --> N[Notebooks executados]
+flowchart TB
+    R["Estudos públicos reais<br/>GeoMet cobre · flotação de ferro · polimetálico"] --> D
+    S["Ambiente sintético<br/>digital twin · injeção de falhas"] --> D
+    D["Contratos de dados e QC"] --> X["Features causais<br/>soft sensors · modelos espaciais"]
+    X --> U["Incerteza e drift"] --> O["Otimização restrita · NSGA-II<br/>MPC econômico consultivo"]
+    O --> A["CLI · FastAPI · relatórios<br/>Streamlit · notebooks"]
 ```
 
 ### Princípios de projeto
