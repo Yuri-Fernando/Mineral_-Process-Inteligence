@@ -93,8 +93,7 @@ O repositório explora quatro linhas complementares:
 flowchart TB
     subgraph F["Fontes"]
         direction LR
-        R["Estudos públicos reais<br/>GeoMet cobre · flotação de ferro · polimetálico"]
-        S["Ambiente sintético<br/>digital twin · injeção de falhas"]
+        R["Estudos públicos reais<br/>GeoMet cobre · flotação de ferro · polimetálico"] ~~~ S["Ambiente sintético<br/>digital twin · injeção de falhas"]
     end
     subgraph P["Pipeline"]
         direction LR
@@ -428,20 +427,20 @@ reprodutibilidade de falhas, limites do otimizador, safety gates, tracking e con
 ```text
 Mineral_-Process-Inteligence/
 ├── src/mineral_process/
-│   ├── domain/ · data/ · quality/  # modelo de domínio, ingestão e QC
-│   ├── features/ · geomet/ · models/  # features causais, GeoMet espacial, soft sensors
-│   ├── simulation/         # digital twin sintético e injeção de falhas
-│   ├── optimization/ · control/  # GP-EI, NSGA-II, MPC econômico
-│   ├── monitoring/         # incerteza e drift
-│   └── api/                # FastAPI
-├── dashboards/             # app.py: Streamlit somente leitura
-├── configs/                # bounds da planta e catálogo de datasets
-├── scripts/                # geração, população e execução dos notebooks
-├── output/jupyter-notebook/  # quatro notebooks executados
-├── tests/                  # unit/, scientific/, integration/
-├── docs/                   # arquitetura, dicionário, cards dos datasets, segurança
+│   ├── domain/ · data/ · quality/        # modelo de domínio, ingestão e QC
+│   ├── features/ · geomet/ · models/     # features causais, GeoMet espacial, soft sensors
+│   ├── simulation/                       # digital twin sintético e injeção de falhas
+│   ├── optimization/ · control/          # GP-EI, NSGA-II, MPC econômico
+│   ├── monitoring/                       # incerteza e drift
+│   └── api/                              # FastAPI
+├── dashboards/                           # app.py: Streamlit somente leitura
+├── configs/                              # bounds da planta e catálogo de datasets
+├── scripts/                              # geração, população e execução dos notebooks
+├── output/jupyter-notebook/              # quatro notebooks executados
+├── tests/                                # unit/, scientific/, integration/
+├── docs/                                 # arquitetura, dicionário, cards dos datasets, segurança
 ├── data/ · models/ · reports/generated/  # só a estrutura (.gitkeep); conteúdo ignorado
-├── .github/workflows/      # ci.yml: Ruff + mypy + pytest
+├── .github/workflows/                    # ci.yml: Ruff + mypy + pytest
 └── pyproject.toml · Dockerfile · docker-compose.yml · VERSION · PROJECT_LEDGER.md · CHANGELOG.md
 ```
 
